@@ -12,6 +12,9 @@ import {
 import { BOARD_TILES, TILE_MAP } from '../game/boardData';
 import { BoardTile, MajorPath, PassengerId } from '../game/types';
 import { MiniCooperToken } from './MiniCooperArt';
+import seattleZoneScenic from '../assets/images/seattle_zone_scenic_1796753084688.jpg';
+import tucsonZoneScenic from '../assets/images/tucson_zone_scenic_1796753083641.jpg';
+import horizonZoneScenic from '../assets/images/horizon_zone_scenic_1796753085488.jpg';
 
 interface GameBoardProps {
   currentTileId: string;
@@ -163,7 +166,7 @@ export const GameBoard: React.FC<GameBoardProps> = ({
           }}
         >
           <img
-            src="/src/assets/images/seattle_zone_scenic_1796753084688.jpg"
+            src={seattleZoneScenic}
             alt=""
             aria-hidden="true"
             referrerPolicy="no-referrer"
@@ -182,7 +185,7 @@ export const GameBoard: React.FC<GameBoardProps> = ({
           }}
         >
           <img
-            src="/src/assets/images/tucson_zone_scenic_1796753083641.jpg"
+            src={tucsonZoneScenic}
             alt=""
             aria-hidden="true"
             referrerPolicy="no-referrer"
@@ -201,7 +204,7 @@ export const GameBoard: React.FC<GameBoardProps> = ({
           }}
         >
           <img
-            src="/src/assets/images/horizon_zone_scenic_1796753085488.jpg"
+            src={horizonZoneScenic}
             alt=""
             aria-hidden="true"
             referrerPolicy="no-referrer"

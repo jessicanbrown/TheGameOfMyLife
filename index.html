@@ -15,6 +15,40 @@
   </head>
   <body data-state="title">
     <div id="root"></div>
+    <script id="gh-pages-fallback">
+      (function () {
+        var redirected = false;
+        function tryFallback() {
+          if (redirected || window.__GAME_MOUNTED__) return;
+          if (document.querySelector('script[src*="/@vite/client"]')) return;
+          var root = document.getElementById('root');
+          if (root && root.childElementCount > 0) return;
+          fetch('./docs/index.html', { method: 'HEAD' })
+            .then(function (res) {
+              if (res.ok && !window.__GAME_MOUNTED__ && !redirected) {
+                redirected = true;
+                window.location.replace('./docs/' + window.location.search + window.location.hash);
+              }
+            })
+            .catch(function () {});
+        }
+        window.addEventListener(
+          'error',
+          function (ev) {
+            var target = ev && ev.target;
+            if (
+              target &&
+              target.tagName === 'SCRIPT' &&
+              (target.getAttribute('src') || '').indexOf('/src/main.tsx') !== -1
+            ) {
+              tryFallback();
+            }
+          },
+          true
+        );
+        setTimeout(tryFallback, 800);
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

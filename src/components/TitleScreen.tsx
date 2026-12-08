@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
+import titleRoadtripBackdrop from '../assets/images/title_roadtrip_backdrop_1796753084041.jpg';
 
 interface TitleScreenProps {
   onStart: () => void;
@@ -11,7 +12,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({ onStart }) => {
       {/* Full-bleed illustrated key art backdrop */}
       <div className="absolute inset-0">
         <img
-          src="/src/assets/images/title_roadtrip_backdrop_1796753084041.jpg"
+          src={titleRoadtripBackdrop}
           alt="Illustrated road trip from misty Seattle evergreens to sunny Arizona saguaros"
           referrerPolicy="no-referrer"
           className="w-full h-full object-cover object-center"
