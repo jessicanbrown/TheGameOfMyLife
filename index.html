@@ -18,19 +18,46 @@
     <script id="gh-pages-fallback">
       (function () {
         var redirected = false;
+        function resolveBase() {
+          var p = window.location.pathname || '/';
+          if (p.endsWith('/')) return './';
+          if (p.endsWith('/index.html')) return './';
+          return p + '/';
+        }
+        function tryTarget(dir) {
+          var base = resolveBase();
+          var targetDir = base + dir + '/';
+          return fetch(targetDir + 'index.html', { cache: 'no-store' })
+            .then(function (res) {
+              if (!res.ok) return false;
+              return res.text().then(function (html) {
+                if (
+                  html.indexOf('./assets/') !== -1 &&
+                  html.indexOf('/src/main.tsx') === -1 &&
+                  !window.__GAME_MOUNTED__ &&
+                  !redirected
+                ) {
+                  redirected = true;
+                  window.location.replace(
+                    targetDir + window.location.search + window.location.hash
+                  );
+                  return true;
+                }
+                return false;
+              });
+            })
+            .catch(function () {
+              return false;
+            });
+        }
         function tryFallback() {
           if (redirected || window.__GAME_MOUNTED__) return;
           if (document.querySelector('script[src*="/@vite/client"]')) return;
           var root = document.getElementById('root');
           if (root && root.childElementCount > 0) return;
-          fetch('./docs/index.html', { method: 'HEAD' })
-            .then(function (res) {
-              if (res.ok && !window.__GAME_MOUNTED__ && !redirected) {
-                redirected = true;
-                window.location.replace('./docs/' + window.location.search + window.location.hash);
-              }
-            })
-            .catch(function () {});
+          tryTarget('docs').then(function (ok) {
+            if (!ok) return tryTarget('dist');
+          });
         }
         window.addEventListener(
           'error',
@@ -46,7 +73,7 @@
           },
           true
         );
-        setTimeout(tryFallback, 800);
+        setTimeout(tryFallback, 350);
       })();
     </script>
     <script type="module" src="/src/main.tsx"></script>
