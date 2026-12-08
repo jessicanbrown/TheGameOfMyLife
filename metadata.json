@@ -1,0 +1,6 @@
+{
+  "name": "The Game of My Life",
+  "description": "An interactive board game journey from rainy Seattle to sunny Tucson and the University of Arizona, cruising in a Mini Cooper toward a thriving career and future horizon.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
